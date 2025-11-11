@@ -3,6 +3,7 @@ package co.java.soap.client.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.oxm.jaxb.Jaxb2Marshaller;
+import org.springframework.ws.client.support.interceptor.ClientInterceptor;
 
 import co.java.soap.client.bo.Country;
 
@@ -26,6 +27,7 @@ public class Config {
         country.setDefaultUri("http://localhost:8080/ws");
         country.setMarshaller(jaxb2Marshaller);
         country.setUnmarshaller(jaxb2Marshaller);
+        country.setInterceptors(new ClientInterceptor[]{new AuthInterceptor()});
 
         return country;
     }
